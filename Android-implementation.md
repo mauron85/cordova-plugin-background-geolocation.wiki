@@ -1,6 +1,6 @@
-Q: Wouldn't Android still kill the main cordova activity regardless of keeprunning property or android:persistent tag? Then any javascript callbacks wouldn't execute.
+**Q:** Wouldn't Android still kill the main cordova activity regardless of keeprunning property or android:persistent tag? Then any javascript callbacks wouldn't execute.
 
-A:
+**A:**
 According to
 http://stackoverflow.com/questions/21001439/keeprunning-phonegap-cordova
 ```
@@ -9,6 +9,7 @@ http://stackoverflow.com/questions/21001439/keeprunning-phonegap-cordova
 // when another application (activity) is started.
 protected boolean keepRunning = true;
 ```
+
 So basically **keepRunning** should keep updating your main cordova activity with position updates (using javascript callbacks). 
 
 Another thing. LocationUpdateService is ([android.app.Service](http://developer.android.com/reference/android/app/Service.html#LocalServiceSample)).
@@ -29,7 +30,7 @@ Another interesting fact from [Context.startService()] (http://developer.android
 
 >The system attempts to keep running services around as much as possible. The only time they should be stopped is if the current foreground application is using so many resources that the service needs to be killed. If any errors happen in the service's process, it will automatically be restarted.
 
-**So it looks like your app is consuming to many resources and it's killed by system. If i'm right, the original christocracy's aproach (send HTTP POST from bg service) will suffer with exactly same issue.**
+**So it looks like your app is consuming to many resources and it's killed by system. If i'm right, the original christocracy's approach (send HTTP POST from bg service) will suffer with exactly same issue.**
 
 If you're app is not resource intensive, it **should be OK** to use this plugin. If it is you're outta luck :-( (not event original christocracy's plugin will help).
 
