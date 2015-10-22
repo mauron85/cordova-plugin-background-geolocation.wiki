@@ -32,6 +32,8 @@ Another interesting fact from [Context.startService()] (http://developer.android
 
 **So it looks like your app is consuming to many resources and it's killed by system. If i'm right, the original christocracy's approach (send HTTP POST from bg service) will suffer with exactly same issue.**
 
-If you're app is not resource intensive, it **should be OK** to use this plugin. If it is you're outta luck :-( (not event original christocracy's plugin will help).
+If you're app is not resource intensive, it **should be OK** to use this plugin. ~~If it is you're outta luck :-( (not event original christocracy's plugin will help).~~
+
+There is safeguard implemented, when configuration option ```stopOnTerminate``` is **false**. In this case when Main activity is killed by system, plugin (background service) will start storing locations into sqlitedb. Those stored locations can be retrieved later by ```backgroundGeoLocation.getLocations``` method. But keep in my mind that background service may be also killed.
 
 PS: If you've different conclusion, please keep me informed, so we can improve the plugin, if possible.
