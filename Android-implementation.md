@@ -30,10 +30,10 @@ Another interesting fact from [Context.startService()] (http://developer.android
 
 >The system attempts to keep running services around as much as possible. The only time they should be stopped is if the current foreground application is using so many resources that the service needs to be killed. If any errors happen in the service's process, it will automatically be restarted.
 
-**So it looks like your app is consuming to many resources and it's killed by system. If i'm right, the original christocracy's approach (send HTTP POST from bg service) will suffer with exactly same issue.**
+**It looks like your app is consuming too many resources and was killed by system.**
 
-If you're app is not resource intensive, it **should be OK** to use this plugin. ~~If it is you're outta luck :-( (not event original christocracy's plugin will help).~~
+If your app is not resource intensive, it **should be OK** to use this plugin.
 
-There is safeguard implemented, when configuration option ```stopOnTerminate``` is **false**. In this case when Main activity is killed by system, plugin (background service) will start storing locations into sqlitedb. Those stored locations can be retrieved later by ```backgroundGeoLocation.getLocations``` method. But keep in my mind that background service may be also killed.
+There is safeguard implemented, when configuration option ```stopOnTerminate``` is **false**. In this case when main activity is killed by the system, plugin (background service) will start persisting locations into sqlitedb. Persisted locations can be retrieved later by ```backgroundGeoLocation.getLocations``` method. But keep in my mind that background service may be also killed.
 
 PS: If you've different conclusion, please keep me informed, so we can improve the plugin, if possible.
