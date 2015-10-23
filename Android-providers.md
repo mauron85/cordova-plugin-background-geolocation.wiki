@@ -1,6 +1,6 @@
 # Android providers
 
-## Which one should I use?
+## Which provider should I use?
 
 ### ANDROID_DISTANCE_FILTER provider
 
