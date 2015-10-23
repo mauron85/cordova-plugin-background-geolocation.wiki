@@ -9,6 +9,6 @@ This is classic provider, originally from cristocracy. It's best to use this one
 
 ### ANDROID_FUSED_LOCATION provider
 
-This one is best to use as foreground location provider directly. For example, if you want to show user position on the map. It is direct alternative to w3c ```window.navigator.watchPosition```, but you're in control how often should updates be polled from GPS. Slower updates means lower battery consumption. You can adjust position update interval by settings options ```interval``` and ```fastestInterval```. FastestInterval is used, when there are others apps asking for positions. In that case your app can be updated more often and ```fastestInterval``` is the upper limit of how fast can your app process location updates.
+This one is best to use as foreground location provider. For example, if you want to show user position on the map. It is direct alternative to w3c ```window.navigator.watchPosition```, but you're in control how often should updates be polled from GPS. Slower updates means lower battery consumption. You can adjust position update interval by settings options ```interval``` and ```fastestInterval```. FastestInterval is used, when there are others apps asking for positions. In that case your app can be updated more often and ```fastestInterval``` is the upper limit of how fast can your app process location updates.
 
 ![Example: interval set to 30s and fastestInterval to 5s.](https://github.com/mauron85/cordova-plugin-background-geolocation/blob/master/fused-location-interval-30-fastest-5.png)
